@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Легенда — автосервис в Байкенте: ходовая, стёкла, сварка</title>
+<meta name="description" content="Автосервис «Легенда» в с. Байкент, улица Доскеева, 133/3: ходовая, двигатели, развал-схождение, автостёкла, сварка, шиномонтаж, запчасти. 4,8 в 2ГИС, 81 оценка. Приём по записи: +7 771 404 05 28.">
+<link rel="canonical" href="https://pro100site.github.io/legend/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Легенда">
+<meta property="og:title" content="Легенда — автосервис в Байкенте, Доскеева 133/3">
+<meta property="og:description" content="Автосервис «Легенда» в с. Байкент, улица Доскеева, 133/3: ходовая, двигатели, развал-схождение, автостёкла, сварка, шиномонтаж, запчасти. 4,8 в 2ГИС, 81 оценка. Приём по записи: +7 771 404 05 28.">
+<meta property="og:url" content="https://pro100site.github.io/legend/">
+<meta property="og:image" content="https://pro100site.github.io/legend/img/hero.jpg">
+<meta property="og:image:width" content="864">
+<meta property="og:image:height" content="1152">
+<meta property="og:locale" content="ru_KZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EFECE3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315181A'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='19' font-weight='700' fill='%23EFECE3' text-anchor='middle'%3EЛ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --paper:#EFECE3; --paper2:#E7E3D6; --card:#F5F2E9; --ink:#15181A; --ink2:#2A2F30;
+  --mut:#5C605C; --line:#CCC7B8; --acc:#C4462A; --acc-d:#9B3420; --dark:#161A1B;
+  --head:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --text:"Work Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:16px;
+  line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 18px}
+.mono{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+
+/* шапка */
+.hd{position:sticky;top:0;z-index:50;background:rgba(239,236,227,.95);
+  border-bottom:1px solid var(--ink);backdrop-filter:blur(8px)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.mark{flex:0 0 36px;width:36px;height:36px;border:2px solid var(--ink);display:grid;
+  place-items:center;font-family:var(--head);font-weight:700;font-size:23px;line-height:1}
+.brand b{display:block;font-family:var(--head);font-size:21px;font-weight:700;line-height:.9;
+  letter-spacing:.12em;text-transform:uppercase}
+.brand i{display:none;font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mut);margin-top:3px}
+@media(min-width:600px){.brand i{display:block}}
+.hd-tel{display:flex;align-items:center;min-height:44px;padding:0 11px;border:1.5px solid var(--ink);
+  font-family:var(--mono);font-size:12px;text-decoration:none;white-space:nowrap}
+.hd-tel:hover{background:var(--ink);color:var(--paper)}
+
+/* герой */
+.hero{padding:20px 0 0;position:relative}
+.hero-in{display:grid;gap:16px}
+@media(min-width:900px){.hero-in{grid-template-columns:1.06fr .94fr;gap:34px;align-items:start;padding-top:22px}}
+.kick{color:var(--acc);margin-bottom:10px}
+h1{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:-.005em;
+  font-size:clamp(2.5rem,11.4vw,4.5rem);line-height:.93}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{margin-top:12px;color:#3C403E;max-width:46ch;font-size:15.5px}
+.rate{display:flex;align-items:baseline;gap:9px;margin-top:14px;padding-top:11px;
+  border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--mut)}
+.rate b{font-family:var(--head);font-size:27px;letter-spacing:0;color:var(--ink);line-height:1}
+.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;
+  border:2px solid var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.btn-wa{background:var(--ink);color:#F6F3EA}
+.btn-wa:hover{background:var(--acc);border-color:var(--acc)}
+.btn-gh:hover{background:var(--ink);color:var(--paper)}
+.hero-fig{position:relative;margin:0;border:1px solid var(--ink);overflow:hidden;background:var(--paper2)}
+.hero-fig img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.stamp{position:absolute;left:10px;bottom:14px;transform:rotate(-5deg);border:2px solid var(--acc);
+  color:var(--acc);background:rgba(239,236,227,.9);padding:6px 9px;text-align:center;
+  font-family:var(--mono);font-size:9px;line-height:1.45;letter-spacing:.14em;text-transform:uppercase}
+.stamp b{display:block;font-size:11px;letter-spacing:.1em}
+
+/* полоса наряда */
+.order{margin-top:20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--paper2)}
+.order-in{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(min-width:900px){.order-in{grid-template-columns:repeat(4,1fr)}}
+.order div{padding:11px 12px 12px;border-bottom:1px solid var(--line)}
+.order div:nth-child(2n){border-left:1px solid var(--line)}
+@media(min-width:900px){.order div{border-bottom:none;border-left:1px solid var(--line)}
+  .order div:first-child{border-left:none}}
+.order b{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.order span{display:block;font-size:13.5px;line-height:1.35}
+
+/* секции */
+.sec{padding:36px 0;border-top:1px solid var(--line)}
+.sec-k{color:var(--acc);margin-bottom:8px}
+h2{font-family:var(--head);font-size:clamp(1.9rem,7.6vw,2.9rem);font-weight:700;line-height:.97;
+  text-transform:uppercase;letter-spacing:-.005em}
+.sec-lead{margin-top:10px;margin-bottom:20px;color:#3C403E;max-width:56ch;font-size:15px}
+
+/* бланк-чеклист */
+.blank{position:relative;border:1px solid var(--ink);background-color:var(--card);
+  background-image:linear-gradient(rgba(21,24,26,.055) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(21,24,26,.055) 1px,transparent 1px);
+  background-size:23px 23px;padding:16px 14px 14px}
+.blank-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:4px}
+.blank-h b{font-family:var(--head);font-size:16px;text-transform:uppercase;letter-spacing:.1em}
+.check{list-style:none;margin:0;padding:0}
+@media(min-width:760px){.check{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}}
+.check li{position:relative;padding:9px 0 9px 25px;border-bottom:1px dotted #B7B1A0;font-size:14.5px}
+.check li::before{content:"";position:absolute;left:0;top:12px;width:13px;height:13px;
+  border:1.5px solid var(--ink)}
+.check li::after{content:"";position:absolute;left:3px;top:15.5px;width:9px;height:5px;
+  border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+.extra{margin-top:14px;font-family:var(--mono);font-size:10px;line-height:1.9;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mut)}
+.extra b{color:var(--ink)}
+.note{margin-top:16px;padding:12px 14px;background:var(--card);border-left:3px solid var(--acc);
+  font-size:14px;color:#3C403E}
+
+/* шаги */
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px;counter-reset:st}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr);gap:20px}}
+.steps li{border-top:2px solid var(--ink);padding-top:11px;position:relative}
+.steps .n{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--acc);display:block;margin-bottom:5px}
+.steps b{display:block;font-family:var(--head);font-size:16px;text-transform:uppercase;
+  letter-spacing:.05em;line-height:1.1}
+.steps p{margin-top:6px;font-size:14px;color:#3C403E}
+
+/* галерея */
+.gal{display:grid;gap:10px;margin-top:20px}
+@media(min-width:700px){.gal{grid-template-columns:repeat(3,1fr)}}
+.gal figure{position:relative;margin:0;aspect-ratio:4/3;border:1px solid var(--ink);overflow:hidden;background:var(--paper2)}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:20px 10px 9px;color:#F3EFE4;
+  background:linear-gradient(transparent,rgba(12,14,15,.78));font-family:var(--mono);font-size:9px;
+  letter-spacing:.12em;text-transform:uppercase}
+
+/* отзывы */
+.revs{display:grid;gap:12px;margin-top:20px}
+@media(min-width:760px){.revs{grid-template-columns:repeat(3,1fr)}}
+.rev{display:flex;flex-direction:column;gap:9px;padding:15px 14px 13px;background:var(--card);
+  border:1px solid var(--line);border-top:2px solid var(--ink)}
+.rev p{font-size:14.5px;line-height:1.5}
+.rev .who{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--mut);margin-top:auto}
+
+/* контакты */
+.find{display:grid;gap:14px;margin-top:20px}
+@media(min-width:900px){.find{grid-template-columns:1.08fr .92fr}}
+#map{height:290px;border:1px solid var(--ink);background:var(--paper2)}
+@media(min-width:900px){#map{height:100%;min-height:390px}}
+.land{list-style:none;margin:0;padding:0}
+.land li{padding:9px 0;border-bottom:1px solid var(--line)}
+.land b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.land span{display:block;font-size:14.5px;line-height:1.45;word-break:break-word}
+.land a{text-decoration:none;border-bottom:1px solid var(--acc)}
+
+/* финал */
+.fin{background:var(--dark);color:#F1EDE2;padding:34px 0;border-top:2px solid var(--ink)}
+.fin h2{color:#fff}
+.fin p{margin-top:10px;max-width:48ch;font-size:15px;color:#C9C6BC}
+.fin .cta-row{max-width:440px}
+.fin .btn-gh{color:#F1EDE2;border-color:#F1EDE2}
+.fin .btn-gh:hover{background:#F1EDE2;color:var(--dark)}
+.fin .btn-wa{background:var(--acc);border-color:var(--acc);color:#fff}
+.fin .btn-wa:hover{background:#E0563A;border-color:#E0563A}
+
+/* подвал */
+.ft{border-top:1px solid var(--line);padding:20px 0 90px;font-family:var(--mono);font-size:10.5px;
+  line-height:1.9;letter-spacing:.05em;color:var(--mut)}
+.ft a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc)}
+
+/* липкая панель */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;
+  gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(239,236,227,.97);
+  border-top:1px solid var(--ink);transform:translateY(115%);transition:transform .25s ease}
+.sticky.on{transform:none}
+.sticky .btn{min-height:46px;font-size:12.5px}
+@media(min-width:900px){.sticky{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{transition:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Легенда","image":"https://pro100site.github.io/legend/img/hero.jpg",
+"url":"https://pro100site.github.io/legend/","telephone":"+77714040528","priceRange":"₸₸",
+"address":{"@type":"PostalAddress","streetAddress":"улица Доскеева, 133/3","addressLocality":"с. Байкент, Илийский район","addressRegion":"Алматинская область","postalCode":"040726","addressCountry":"KZ"},
+"geo":{"@type":"GeoCoordinates","latitude":43.476904,"longitude":76.814632},
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4,8","ratingCount":"81"},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"}]}
+</script>
+</head>
+<body id="top">
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">Л</span>
+      <span class="brand-tx"><b>Легенда</b><i>автосервис · с. Байкент</i></span>
+    </a>
+    <a class="hd-tel" href="tel:+77714040528">+7 771 404 05 28</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="mono kick">Доскеева, 133/3 · Илийский район</p>
+        <h1>Сервис<br>полного цикла<br><em>в Байкенте</em></h1>
+        <p class="lead">Ходовая, двигатель, стёкла, сварка и развал-схождение — в одном месте, на первом этаже. Приём по предварительной записи: звоните и договоритесь о времени.</p>
+        <div class="rate"><b>4,8</b><span>81 оценка · 13 отзывов в 2ГИС</span></div>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/77714040528" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-gh" href="tel:+77714040528">Позвонить</a>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <img src="img/hero.jpg" alt="Цех автосервиса Легенда: автомобиль на подъёмнике" width="864" height="1152">
+        <span class="stamp"><b>принято</b>в работу<br>по записи</span>
+      </figure>
+    </div>
+
+    <div class="order">
+      <div class="order-in">
+        <div><b>адрес</b><span>улица Доскеева, 133/3</span></div>
+        <div><b>часы</b><span>пн–сб 09:00–19:00</span></div>
+        <div><b>запись</b><span>по телефону и WhatsApp</span></div>
+        <div><b>на территории</b><span>4 парковки, 1 этаж</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="works">
+  <div class="wrap">
+    <p class="mono sec-k">что берём в работу</p>
+    <h2>Один сервис вместо трёх поездок</h2>
+    <p class="sec-lead">В карточке 2ГИС у «Легенды» 25 рубрик — от ходовой и двигателя до стёкол, сварки и запчастей. Ниже — то, с чем сюда приезжают чаще всего.</p>
+    <div class="blank">
+      <div class="blank-h"><b>Чек-лист приёмки</b><span class="mono">Легенда · Байкент</span></div>
+      <ul class="check">
+        <li>Ремонт ходовой части</li>
+        <li>Ремонт бензиновых и дизельных двигателей</li>
+        <li>Компьютерная диагностика автомобилей</li>
+        <li>Развал-схождение</li>
+        <li>Установка и ремонт автостёкол</li>
+        <li>Ремонт автооптики</li>
+        <li>Сварочные работы</li>
+        <li>Ремонт выхлопных систем</li>
+        <li>Ремонт инжекторов</li>
+        <li>Шиномонтаж</li>
+        <li>Замена масла</li>
+        <li>Ультразвуковая мойка деталей</li>
+      </ul>
+      <p class="extra"><b>также:</b> запчасти для легковых авто · автохимия · аккумуляторы · подшипники · резинотехнические изделия · обслуживание климатических систем · тюнинг · ремонт мототехники</p>
+    </div>
+    <p class="note">Прайса в карточке нет — и мы не рисуем его на сайте. Стоимость называем до начала работ: после осмотра понятно, что меняем и сколько это стоит.</p>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <p class="mono sec-k">как проходит визит</p>
+    <h2>От звонка до выдачи</h2>
+    <ol class="steps">
+      <li><span class="n">01</span><b>Запись</b><p>Звонок или сообщение в WhatsApp. Договариваемся о дне и времени — без живой очереди во дворе.</p></li>
+      <li><span class="n">02</span><b>Приёмка</b><p>Машину смотрят на месте: что беспокоит, что проверить в первую очередь.</p></li>
+      <li><span class="n">03</span><b>Диагностика</b><p>Компьютерная диагностика, развал-схождение, осмотр ходовой — находим причину, а не меняем всё подряд.</p></li>
+      <li><span class="n">04</span><b>Работы</b><p>Называем цену до начала, делаем и отдаём машину. Оплата наличными, картой, переводом или по QR.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="shots">
+  <div class="wrap">
+    <p class="mono sec-k">как это выглядит</p>
+    <h2>Рабочий день в цехе</h2>
+    <div class="gal">
+      <figure><img src="img/align.jpg" alt="Развал-схождение: колесо на стенде" width="900" height="675" loading="lazy"><figcaption>развал-схождение на стенде</figcaption></figure>
+      <figure><img src="img/glass.jpg" alt="Новое лобовое стекло в цехе" width="900" height="675" loading="lazy"><figcaption>стёкла: установка и ремонт</figcaption></figure>
+      <figure><img src="img/weld.jpg" alt="Сварочные работы: искры" width="900" height="675" loading="lazy"><figcaption>сварка и выхлопные системы</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="revs">
+  <div class="wrap">
+    <p class="mono sec-k">что пишут в 2ГИС</p>
+    <h2>4,8 из 5 — 81 оценка</h2>
+    <div class="revs">
+      <div class="rev"><p>«Цены адекватные, сотрудники подскажут в правильном решении, качество ремонта на высоте, всё аккуратно делают».</p><span class="who">Михаил · 2ГИС</span></div>
+      <div class="rev"><p>«Заехал на развал-схождение на Changan Uni-V, был приятно удивлён наличием хорошего оборудования, ценой и качеством».</p><span class="who">Адиль · 2ГИС</span></div>
+      <div class="rev"><p>«Нужно было быстро заварить ухо генератора — сделали быстро и качественно».</p><span class="who">Кирилл · 2ГИС</span></div>
+    </div>
+    <p class="note">Это выдержки из 13 отзывов в карточке 2ГИС — <a href="https://2gis.kz/almaty/firm/70000001048874066" target="_blank" rel="noopener">открыть все отзывы</a>. Своих отзывов на сайте мы не придумываем.</p>
+  </div>
+</section>
+
+<section class="sec" id="find">
+  <div class="wrap">
+    <p class="mono sec-k">как доехать</p>
+    <h2>Байкент, Доскеева 133/3</h2>
+    <p class="sec-lead">Илийский район Алматинской области, 040726. Ориентир — станция «Байкент»: около 600 метров, шесть минут пешком.</p>
+    <div class="find">
+      <div id="map" role="img" aria-label="Карта: улица Доскеева, 133/3, с. Байкент"></div>
+      <ul class="land">
+        <li><b>адрес</b><span>улица Доскеева, 133/3 · 1 этаж · с. Байкент, Илийский район</span></li>
+        <li><b>телефон</b><span><a href="tel:+77714040528">+7 771 404 05 28</a> · WhatsApp — тот же номер</span></li>
+        <li><b>часы</b><span>пн–сб 09:00–19:00, по предварительной записи · вс — выходной</span></li>
+        <li><b>оплата</b><span>наличными, через банк, переводом с карты, по QR-коду</span></li>
+        <li><b>на месте</b><span>4 парковки, первый этаж</span></li>
+        <li><b>2ГИС</b><span><a href="https://2gis.kz/almaty/firm/70000001048874066" target="_blank" rel="noopener">карточка с фото и отзывами</a></span></li>
+        <li><b>instagram</b><span><a href="https://instagram.com/autoservis_legenda" target="_blank" rel="noopener">@autoservis_legenda</a></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="fin">
+  <div class="wrap">
+    <h2>Машина ждёт ремонта?<br>Звоните — договоримся о времени</h2>
+    <p>Приём по записи, пн–сб с 09:00 до 19:00. Если не берут трубку — напишите в WhatsApp: перезвоним.</p>
+    <div class="cta-row">
+      <a class="btn btn-wa" href="https://wa.me/77714040528" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      <a class="btn btn-gh" href="tel:+77714040528">+7 771 404 05 28</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <p>Легенда · автосервис, улица Доскеева, 133/3, с. Байкент, Илийский район, Алматинская область</p>
+    <p>Часы: пн–сб 09:00–19:00 (по записи) · <a href="tel:+77714040528">+7 771 404 05 28</a></p>
+    <p>Сайт сделан бесплатно · <a href="https://fntai.org" target="_blank" rel="noopener">FNT AI</a> — внедряем ИИ в бизнес</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <a class="btn btn-gh" href="tel:+77714040528">Позвонить</a>
+  <a class="btn btn-wa" href="https://wa.me/77714040528" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var bar = document.getElementById('sticky');
+  function onScroll(){ if(window.scrollY > window.innerHeight*0.7){ bar.classList.add('on'); } else { bar.classList.remove('on'); } }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+  if(!window.L || !document.getElementById('map')) return;
+  var lat = 43.476904, lon = 76.814632;
+  var map = L.map('map',{scrollWheelZoom:false}).setView([lat,lon],16);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+  L.circleMarker([lat,lon],{radius:9,color:'#15181A',weight:3,fillColor:'#C4462A',fillOpacity:1})
+    .addTo(map).bindPopup('<b>Легенда</b><br>улица Доскеева, 133/3');
+  setTimeout(function(){map.invalidateSize();},400);
+  window.addEventListener('load',function(){map.invalidateSize();});
+})();
+</script>
+</body>
+</html>
